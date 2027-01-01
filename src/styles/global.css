@@ -10,6 +10,8 @@
   /* Everything hangs from the left edge of the reading column. */
   --axis: max(1.5rem, calc((100vw - var(--column)) / 2));
   --wide: min(56vw, 62rem);
+  /* Cards in the home page strip are smaller, and never taller than about half the window. */
+  --card: max(28rem, min(45vw, 50rem, 88vh));
   --gap: clamp(4.5rem, 8vw, 6.5rem);
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -39,5 +41,5 @@ p a { text-decoration-color: var(--quiet); }
   @view-transition { navigation: auto; }
   ::view-transition-group(*) { animation-duration: 380ms; animation-timing-function: var(--ease); }
 }
-@media (max-width: 63.99rem) { :root { --wide: 72vw; } }
-@media (max-width: 47.99rem) { :root { --wide: 84vw; } }
+@media (max-width: 63.99rem) { :root { --wide: 72vw; --card: 60vw; } }
+@media (max-width: 47.99rem) { :root { --wide: 84vw; --card: 84vw; } }

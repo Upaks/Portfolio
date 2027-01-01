@@ -35,7 +35,7 @@ const built = [
         {lead.map((p, i) => (
           <li>
             <a class="card" href={`/work/${p.slug}`}>
-              <div class="frame"><Picture src={p.hero.src} alt="" sizes="(max-width: 47.99rem) 84vw, min(56vw, 62rem)" eager={i === 0} name={`shot-${p.slug}`} /></div>
+              <div class="frame"><Picture src={p.hero.src} alt="" sizes="(max-width: 47.99rem) 84vw, (max-width: 63.99rem) 60vw, min(45vw, 50rem)" eager={i === 0} name={`shot-${p.slug}`} /></div>
               <div class="label"><strong>{p.name}</strong><span class="status">{p.cardNote ?? p.status}</span><span class="line">{p.line}</span></div>
             </a>
           </li>
@@ -143,7 +143,7 @@ const built = [
 
   .strip { display: flex; gap: 1.75rem; margin-top: 0.9rem; padding-inline: var(--axis) 1.5rem; padding-block: 0.25rem 0.5rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: var(--axis); scrollbar-width: none; }
   .strip::-webkit-scrollbar { display: none; }
-  .strip li { flex: none; width: var(--wide); scroll-snap-align: start; }
+  .strip li { flex: none; width: var(--card); scroll-snap-align: start; }
 
   .card { display: block; text-decoration: none; }
   .card:focus-visible { border-radius: 1rem; outline-offset: 4px; }
