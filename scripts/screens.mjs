@@ -34,6 +34,6 @@ await mark('solar-system.jpg', { left: 860, top: 440, width: 200, height: 200 },
 await mark('game-lake.png', { left: 800, top: 260, width: 400, height: 400 }, 'game');
 
 // Extra pictures for the project pages.
-for (const [src, name] of [['hireos-candidates.png', 'hireos-candidates'], ['hireos-workflows.png', 'hireos-workflows'], ['solar-saturn.jpg', 'solar-saturn'], ['solar-europa.jpg', 'solar-europa'], ['game-castle.png', 'game-castle'], ['game-workshop.png', 'game-workshop'], ['gallery-phone.png', 'gallery-phone'], ['horizon-phone.png', 'horizon-phone']]) {
+for (const [src, name] of [['hireos-candidates.png', 'hireos-candidates'], ['hireos-workflows.png', 'hireos-workflows'], ['solar-saturn.jpg', 'solar-saturn'], ['solar-europa.jpg', 'solar-europa'], ['game-castle.png', 'game-castle'], ['game-workshop.png', 'game-workshop'], ['firmos.png', 'firmos'], ['gallery-phone.png', 'gallery-phone'], ['horizon-phone.png', 'horizon-phone']]) {
   await raw(src).png().toFile(out(name));
 }

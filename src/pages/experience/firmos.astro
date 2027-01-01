@@ -1,0 +1,31 @@
+---
+import Entry from '../../layouts/Entry.astro';
+import { projects } from '../../data/projects';
+import { site } from '../../data/site';
+import website from '../../assets/firmos.png';
+const first = projects[0]!;
+---
+<Entry
+  title={`FirmOS, ${site.name}`}
+  entry={{
+    name: 'FirmOS',
+    status: 'Full-stack developer',
+    years: '2023 – 25',
+    summary: 'FirmOS helps accounting firms grow by automating their repetitive work. I built integrations, automations and internal software for the company.',
+    stack: ['GoHighLevel', 'n8n'],
+    live: 'https://firmos.ai',
+    code: null,
+    hero: { src: website, alt: 'The FirmOS home page. Its headline reads: AI Automation to scale your accounting firm. A dashboard with sales figures sits below it.', caption: 'The company’s public website on 1 January 2027. The figures shown in it are the company’s, not results of this work.' },
+    sections: [
+      {
+        title: 'What I did',
+        items: [
+          'Connected the GoHighLevel API to the company’s built-in application.',
+          'Built n8n workflows that automate day-to-day business tasks.',
+          'Built custom applications for use inside the company.',
+        ],
+      },
+    ],
+  }}
+  next={{ label: 'Selected work', name: first.name, line: first.line, href: `/work/${first.slug}` }}
+/>
