@@ -82,7 +82,7 @@ Then open http://localhost:4321.
     ├── components/     Picture and project switcher
     ├── data/           Site details and project content
     ├── layouts/        Shared page shell
-    ├── pages/          Home page and project pages
+    ├── pages/          Home page, project pages and the FirmOS page
     └── styles/         Colours, type and shared styles
 ```
 
@@ -94,6 +94,7 @@ Then open http://localhost:4321.
 | Projects, captions and live links | `src/data/projects.ts` |
 | Introduction, experience and education | `src/pages/index.astro` |
 | A screenshot | Replace it in `screens/`, run `npm run screens`, then update its caption |
+| The FirmOS page | `src/pages/experience/firmos.astro` |
 | The résumé | Replace `public/resume.pdf` |
 
 A project shows a "Visit site" button only when its `live` address is set. Search engines are asked not to list the site until `launched` is `true` in `src/data/site.ts`.
