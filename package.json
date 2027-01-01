@@ -1,17 +1,19 @@
 {
-  "name": "088-rezume-master",
-  "version": "1.0.0",
-  "main": "index.js",
+  "name": "portfolio",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "screens": "node scripts/screens.mjs"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
   "dependencies": {
-    "body-parser": "^1.20.3",
-    "express": "^4.21.1",
-    "nodemailer": "^6.9.15"
+    "@fontsource-variable/instrument-sans": "^6.0.1",
+    "astro": "^7.5.8"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
   }
 }
