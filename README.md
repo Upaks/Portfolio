@@ -2,7 +2,7 @@
 
 The source of my personal portfolio: a fast, static site that presents five projects through real screenshots and short, plain case studies.
 
-**[View the site](https://portfolio-pink-chi-70.vercel.app)**
+**[View the site](https://portfolio-npt2.onrender.com/)**
 
 ![The home page: a short introduction above a strip of project screenshots](docs/home.png)
 
@@ -100,7 +100,7 @@ A project shows a "Visit site" button only when its `live` address is set. Searc
 
 ## Deployment
 
-The site is hosted on [Render]([https://vercel.com](https://portfolio-npt2.onrender.com). A push to `main` updates the live site, and a push to any other branch creates a preview. The settings are in `vercel.json`.
+The site is hosted on [Render]([https://render.com](https://portfolio-npt2.onrender.com). A push to `main` updates the live site, and a push to any other branch creates a preview. The settings are in `vercel.json`.
 
 ## Contact
 
