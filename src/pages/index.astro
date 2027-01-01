@@ -1,0 +1,177 @@
+---
+import Page from '../layouts/Page.astro';
+import Picture from '../components/Picture.astro';
+import { projects, bySlug } from '../data/projects';
+import { site } from '../data/site';
+const lead = projects.slice(0, 3);
+const worlds = projects.slice(3);
+const link = (slug: string) => ({ href: `/work/${slug}`, name: bySlug(slug).name });
+const built = [
+  { with: 'React', on: ['ai-image-gallery', 'hireos'] },
+  { with: 'Python', on: ['ai-image-gallery'] },
+  { with: 'Node', on: ['hireos'] },
+  { with: 'TypeScript', on: ['hireos', 'game-world'] },
+  { with: 'three.js', on: ['solar-system', 'game-world'] },
+  { with: 'MapLibre', on: ['horizon'] },
+].map((row) => ({ with: row.with, on: row.on.map(link) }));
+---
+<Page title={`${site.name}, software developer`} description="Software developer. Work includes AI Image Gallery, HireOS, Horizon, Solar System and Game World.">
+  <main id="main">
+    <header class="intro column">
+      <h1>{site.name}</h1>
+      <p>Software developer. I build web products from the screen to the server, and I pay most attention to the moments when something is slow, offline or wrong.</p>
+      <p>Recent work is <a href="/work/ai-image-gallery">AI Image Gallery</a>, a photo library that writes its own captions, and <a href="/work/hireos">HireOS</a>, a hiring desk for small teams. A 3D <a href="/work/game-world">game world</a> is still in development.</p>
+    </header>
+
+    <section aria-labelledby="work-h" class="work">
+      <div class="column head">
+        <h2 id="work-h">Selected work</h2>
+        <div class="arrows" hidden>
+          <button type="button" data-step="-1" aria-label="Previous project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.8 3.8 5.6 8l4.2 4.2" /></svg></button>
+          <button type="button" data-step="1" aria-label="Next project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.2 3.8 10.4 8l-4.2 4.2" /></svg></button>
+        </div>
+      </div>
+      <ul class="strip">
+        {lead.map((p, i) => (
+          <li>
+            <a class="card" href={`/work/${p.slug}`}>
+              <div class="frame"><Picture src={p.hero.src} alt="" sizes="(max-width: 47.99rem) 84vw, (max-width: 63.99rem) 60vw, min(45vw, 50rem)" eager={i === 0} name={`shot-${p.slug}`} /></div>
+              <div class="label"><strong>{p.name}</strong><span class="status">{p.cardNote ?? p.status}</span><span class="line">{p.line}</span></div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="worlds-h" class="worlds">
+      <h2 id="worlds-h">In three dimensions</h2>
+      <ul>
+        {worlds.map((p) => (
+          <li>
+            <a class="card" href={`/work/${p.slug}`}>
+              <div class="frame">
+                <Picture src={p.square!} alt="" sizes="(max-width: 39.99rem) 90vw, 24rem" />
+                {p.status === 'In development' && <b class="badge">In development</b>}
+              </div>
+              <div class="label"><strong>{p.name}</strong><span class="line">{p.line}</span></div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <div class="index column">
+      <section aria-labelledby="exp-h">
+        <h2 id="exp-h">Experience</h2>
+        <dl>
+          <div><dt>FirmOS</dt><dd>Full-stack developer</dd><dd>2023 – 25</dd></div>
+          <div><dt>Hacktiv.io</dt><dd>Web applications developer, internship</dd><dd>2022</dd></div>
+          <div><dt>Jospaka Ventures</dt><dd>Automation engineer, and the <a href="https://jospaka-ventures.vercel.app">company website</a></dd><dd>2021 – 22</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="edu-h">
+        <h2 id="edu-h">Education</h2>
+        <dl>
+          <div><dt>Lyceum</dt><dd>Master’s studies in Business Administration</dd><dd>2023 – 25</dd></div>
+          <div><dt>Lyceum</dt><dd>BS in Computer Engineering, Lyceum of the Philippines University</dd><dd>2019 – 23</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="built-h">
+        <h2 id="built-h">Built with</h2>
+        <dl>
+          {built.map((row) => (
+            <div><dt>{row.with}</dt><dd>{row.on.map((p, i) => <>{i > 0 && ', '}<a href={p.href}>{p.name}</a></>)}</dd></div>
+          ))}
+        </dl>
+      </section>
+      <section id="contact" aria-labelledby="contact-h">
+        <h2 id="contact-h">Contact</h2>
+        <dl>
+          <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email.split('@')[0]}<wbr />@{site.email.split('@')[1]}</a></dd><dd><button type="button" class="copy" data-copy={site.email} hidden>Copy</button></dd></div>
+          <div><dt>GitHub</dt><dd><a href={site.github.href}>{site.github.label}</a></dd></div>
+          <div><dt>X</dt><dd><a href={site.x.href}>{site.x.label}</a></dd></div>
+          <div><dt>Résumé</dt><dd><a href="/resume.pdf">Open the PDF</a></dd></div>
+        </dl>
+      </section>
+      <footer><p>© 2027 {site.name}</p></footer>
+    </div>
+  </main>
+</Page>
+
+<script>
+  const strip = document.querySelector<HTMLElement>('.strip')!;
+  const arrows = document.querySelector<HTMLElement>('.arrows')!;
+  const [back, next] = arrows.querySelectorAll('button');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const update = () => {
+    back!.setAttribute('aria-disabled', String(strip.scrollLeft < 8));
+    next!.setAttribute('aria-disabled', String(strip.scrollLeft > strip.scrollWidth - strip.clientWidth - 8));
+  };
+  arrows.hidden = false;
+  arrows.addEventListener('click', (e) => {
+    const step = Number((e.target as Element).closest<HTMLElement>('[data-step]')?.dataset.step ?? 0);
+    const card = strip.firstElementChild as HTMLElement;
+    const size = card.offsetWidth + parseFloat(getComputedStyle(strip).columnGap);
+    strip.scrollBy({ left: step * size, behavior: calm.matches ? 'auto' : 'smooth' });
+  });
+  strip.addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+
+  const copy = document.querySelector<HTMLButtonElement>('.copy')!;
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(copy.dataset.copy!); copy.textContent = 'Copied'; }
+    catch { copy.textContent = 'Could not copy'; }
+    setTimeout(() => (copy.textContent = 'Copy'), 1800);
+  });
+</script>
+
+<style>
+  .intro { padding-top: clamp(5rem, 15vh, 9rem); color: var(--text); text-wrap: pretty; }
+  .intro h1 { color: var(--ink); }
+  .intro p { margin-top: 1rem; line-height: 1.6; }
+
+  .work, .worlds { margin-top: var(--gap); }
+  .head { display: flex; align-items: center; justify-content: space-between; min-height: 2.25rem; }
+  .arrows { display: flex; gap: 0.4rem; }
+  .arrows[hidden] { display: none; }
+  .arrows button { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 1px solid var(--line); border-radius: 99px; transition: background-color 150ms; }
+  .arrows button:hover { background: light-dark(#ececec, #222222); }
+  .arrows [aria-disabled='true'] { opacity: 0.38; }
+  .arrows svg { width: 1rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  .strip { display: flex; gap: 1.75rem; margin-top: 0.9rem; padding-inline: var(--axis) 1.5rem; padding-block: 0.25rem 0.5rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: var(--axis); scrollbar-width: none; }
+  .strip::-webkit-scrollbar { display: none; }
+  .strip li { flex: none; width: var(--card); scroll-snap-align: start; }
+
+  .card { display: block; text-decoration: none; }
+  .card:focus-visible { border-radius: 1rem; outline-offset: 4px; }
+  .frame { position: relative; overflow: hidden; border-radius: 1rem; background: light-dark(#ebebeb, #1e1e1e); }
+  .frame::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--line); }
+  .strip .frame { aspect-ratio: 16 / 10; }
+  .frame :global(img) { transition: transform 700ms var(--ease); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) { .card:hover .frame :global(img) { transform: scale(1.015); } }
+  .label { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; margin-top: 0.85rem; }
+  .label strong { font-weight: 650; }
+  .label .line { grid-column: 1 / -1; color: var(--text); }
+  .label .status { color: var(--quiet); }
+  .badge { position: absolute; left: 0.9rem; top: 0.9rem; z-index: 1; padding: 0.3rem 0.75rem; border-radius: 99px; background: #ffffff; color: #121212; font-weight: 600; }
+
+  .worlds { margin-inline: var(--axis) 1.5rem; max-width: 48rem; }
+  .worlds ul { display: grid; gap: 2rem 1.5rem; margin-top: 1.1rem; }
+  .worlds .frame { aspect-ratio: 1; }
+  @media (min-width: 40rem) { .worlds ul { grid-template-columns: 1fr 1fr; } }
+
+  .index { margin-top: var(--gap); display: grid; gap: 2.75rem; padding-bottom: 8rem; }
+  dl { display: grid; gap: 0.45rem; margin-top: 0.7rem; }
+  dl div { display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; gap: 0 1rem; line-height: 1.4; }
+  dt, dd:nth-of-type(2), footer { color: var(--quiet); }
+  dd { color: var(--text); }
+  dd:nth-of-type(2) { font-variant-numeric: tabular-nums; text-align: right; }
+  #contact div { grid-template-columns: 7rem minmax(0, 1fr) auto; }
+  .copy { color: var(--quiet); }
+  .copy:hover { color: var(--ink); }
+  @media (max-width: 30rem) { dl div { grid-template-columns: 5.5rem minmax(0, 1fr) auto; gap: 0 0.75rem; } #contact div { grid-template-columns: 4rem minmax(0, 1fr) auto; } .label .status { grid-column: 1 / -1; grid-row: 3; } }
+  @media (min-width: 68rem) { .index { padding-bottom: 5rem; } }
+</style>

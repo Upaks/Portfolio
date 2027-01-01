@@ -1,0 +1,28 @@
+---
+import '@fontsource-variable/instrument-sans/wght.css';
+import '../styles/global.css';
+import font from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import Switcher from '../components/Switcher.astro';
+import { site } from '../data/site';
+interface Props { title: string; description: string; current?: string }
+const { title, description, current } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!site.launched && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#f7f7f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" href={font} crossorigin />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
+    <Switcher current={current} />
+  </body>
+</html>

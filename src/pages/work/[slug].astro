@@ -1,0 +1,85 @@
+---
+import Page from '../../layouts/Page.astro';
+import Picture from '../../components/Picture.astro';
+import { projects, type Project } from '../../data/projects';
+import { site } from '../../data/site';
+export const getStaticPaths = () =>
+  projects.map((project, i) => ({ params: { slug: project.slug }, props: { project, next: projects[(i + 1) % projects.length]! } }));
+const { project: p, next } = Astro.props as { project: Project; next: Project };
+const unfinished = p.status === 'In development';
+---
+<Page title={`${p.name}, by ${site.name}`} description={p.summary} current={p.slug}>
+  <header class="bar"><a href="/">Back</a>{p.live && <a href={p.live}>Visit site</a>}</header>
+  <main id="main">
+    <div class="column top">
+      <p class="meta">{unfinished ? <b class="badge">In development</b> : p.status}<span>{p.years}</span></p>
+      <h1>{p.name}</h1>
+      <p class="summary">{p.summary}</p>
+      <p class="meta">{p.stack.join(', ')}</p>
+      {(p.live || p.code) && (
+        <p class="links">
+          {p.live && <a class="pill solid" href={p.live}>Visit site</a>}
+          {p.code && <a class="pill" href={p.code}>Read the code</a>}
+        </p>
+      )}
+    </div>
+
+    <figure class="wide">
+      <div class="frame"><Picture src={p.hero.src} alt={p.hero.alt} sizes="(max-width: 47.99rem) 90vw, min(56vw, 62rem)" eager name={`shot-${p.slug}`} /></div>
+      <figcaption>{p.hero.caption}{p.slug === 'solar-system' && <> Planet maps by <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), resized.</>}</figcaption>
+    </figure>
+
+    <div class="column notes">
+      {[
+        { title: unfinished ? 'What is not finished' : 'How it works', items: unfinished ? p.limits : p.how },
+        { title: unfinished ? 'What works so far' : p.limits.length > 1 ? 'Its limits' : 'Its limit', items: unfinished ? p.how : p.limits },
+      ].map((part) => (
+        <section>
+          <h2>{part.title}</h2>
+          <ul>{part.items.map((item) => <li>{item}</li>)}</ul>
+        </section>
+      ))}
+    </div>
+
+    {p.more.map((m) => (
+      <figure class:list={['wide', { phone: m.phone }]}>
+        <div class="frame"><Picture src={m.src} alt={m.alt} sizes={m.phone ? '20rem' : '(max-width: 47.99rem) 90vw, min(56vw, 62rem)'} /></div>
+        <figcaption>{m.caption}</figcaption>
+      </figure>
+    ))}
+
+    <nav class="next" aria-label="Next project">
+      <a class="column" href={`/work/${next.slug}`}><span>Next project</span><strong>{next.name}</strong><span>{next.line}</span></a>
+    </nav>
+  </main>
+</Page>
+
+<style>
+  .bar { position: sticky; top: 0; z-index: 4; display: flex; justify-content: space-between; padding: 1rem clamp(1.5rem, 5vw, 5rem); background: linear-gradient(var(--ground) 60%, transparent); }
+  .bar a { padding-block: 0.4rem; }
+  .top { padding-top: clamp(2rem, 7vh, 4rem); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.9rem; color: var(--quiet); }
+  .badge { padding: 0.15rem 0.7rem; border-radius: 99px; background: var(--ink); color: var(--ground); font-weight: 600; }
+  h1 { margin-top: 0.5rem; }
+  .summary { margin-block: 0.7rem 0.9rem; color: var(--text); line-height: 1.6; text-wrap: pretty; }
+  .links { display: flex; gap: 0.5rem; margin-top: 1.6rem; }
+  .links a { text-decoration: none; }
+
+  .wide { width: min(var(--wide), calc(100vw - var(--axis) - 1.5rem)); margin: clamp(2.5rem, 5vw, 4rem) 1.5rem 0 var(--axis); }
+  .frame { position: relative; overflow: hidden; border-radius: 1rem; background: light-dark(#ebebeb, #1e1e1e); }
+  .frame::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--line); }
+  .phone { width: min(20rem, calc(100vw - 3rem)); }
+  .phone .frame { border-radius: 2rem; }
+  figcaption { max-width: var(--column); margin-top: 0.75rem; color: var(--quiet); text-wrap: pretty; }
+  figcaption a { color: inherit; text-decoration-color: currentColor; }
+
+  .notes { display: grid; gap: 2.5rem; margin-top: clamp(3rem, 6vw, 4.5rem); }
+  .notes ul { display: grid; gap: 0.7rem; margin-top: 0.7rem; color: var(--text); line-height: 1.6; text-wrap: pretty; }
+
+  .next { margin-top: var(--gap); border-top: 1px solid var(--line); padding-block: 3.5rem 8rem; }
+  .next a { display: grid; text-decoration: none; }
+  .next span { color: var(--quiet); }
+  .next a:hover strong { text-decoration: underline; text-underline-offset: 0.2em; }
+  .next strong { font-weight: 650; }
+  @media (max-width: 47.99rem) { .wide:not(.phone) { width: calc(100vw - 3rem); } }
+</style>

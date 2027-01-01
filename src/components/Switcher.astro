@@ -1,0 +1,37 @@
+---
+/** The floating project switcher: one mark per project, on every page. */
+import { getImage } from 'astro:assets';
+import { projects } from '../data/projects';
+const { current } = Astro.props as { current?: string };
+const marks = await Promise.all(projects.map(async (p) => ({ ...p, icon: (await getImage({ src: p.mark, format: 'webp', quality: 90 })).src })));
+---
+<nav class="switcher" aria-label="Projects">
+  <ul>
+    {marks.map((p) => (
+      <li>
+        <a href={`/work/${p.slug}`} aria-current={p.slug === current ? 'page' : undefined}>
+          <img src={p.icon} width="36" height="36" alt="" />
+          <span>{p.name}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+<style>
+  .switcher { position: fixed; z-index: 5; inset: auto 0 max(0.9rem, env(safe-area-inset-bottom)); display: flex; justify-content: center; pointer-events: none; view-transition-name: switcher; }
+  ul { display: flex; gap: 0.15rem; padding: 0.3rem; border-radius: 1.15rem; background: #1b1b1b; box-shadow: 0 0 0 1px #ffffff1f, 0 12px 28px -14px #000000a6; pointer-events: auto; }
+  a { position: relative; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 0.85rem; }
+  a:focus-visible { outline-color: #fff; outline-offset: -2px; border-radius: 0.85rem; }
+  img { width: 2.25rem; height: 2.25rem; border-radius: 0.6rem; transition: transform 200ms var(--ease); }
+  a[aria-current] { background: #ffffff38; }
+  span { position: absolute; bottom: calc(100% + 0.7rem); left: 50%; translate: -50% 0; padding: 0.25rem 0.65rem; border-radius: 99px; background: #1b1b1b; color: #fff; white-space: nowrap; font-size: 0.875rem; opacity: 0; pointer-events: none; transition: opacity 120ms; }
+  @media (hover: hover) { a:hover img { transform: scale(1.1); } a:hover span { opacity: 1; } }
+  a:focus-visible span { opacity: 1; }
+  @media (min-width: 68rem) {
+    .switcher { inset: 0 auto 0 clamp(1.5rem, 5vw, 5rem); align-items: center; }
+    ul { flex-direction: column; }
+    span { bottom: auto; left: calc(100% + 0.8rem); translate: 0 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { img { transition: none; } }
+  @media print { .switcher { display: none; } }
+</style>
