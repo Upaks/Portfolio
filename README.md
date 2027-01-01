@@ -102,11 +102,6 @@ A project shows a "Visit site" button only when its `live` address is set. Searc
 
 The site is hosted on [Vercel](https://vercel.com). A push to `main` updates the live site, and a push to any other branch creates a preview. The settings are in `vercel.json`.
 
-## Credits
-
-- Planet maps in the Solar System pictures are by [Solar System Scope](https://www.solarsystemscope.com/textures/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), resized.
-- The layout takes inspiration from [Adrian Abelarde's portfolio](https://adrianabelarde.com).
-
 ## Contact
 
 [Email](mailto:upaksabraham24@gmail.com), [GitHub](https://github.com/Upaks) or [X](https://twitter.com/upaks24)
